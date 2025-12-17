@@ -4,10 +4,8 @@ if not exist ressources mkdir ressources
 
 echo Creating resource files...
 
-REM Create pat.rc
 echo 1 ICON "pat.ico" > ressources/pat.rc
 
-REM Create paty.rc
 echo 1 ICON "paty.ico" > ressources/paty.rc
 
 echo Building pattern_generator.exe...
