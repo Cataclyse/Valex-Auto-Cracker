@@ -5,19 +5,19 @@
 ### Description
 Outils pour analyser et patcher les exécutables Valex External. Comprend un générateur de patterns et un patcher d'authentification.
 
-### ✨ Version 100% Sans Signature
-Cette version utilise une détection **100% sans signature hardcodée**, ce qui signifie qu'elle est **presque toujours à jour** automatiquement, sauf en cas de changement majeur dans la structure du programme.
+### Version 100% Sans Signature
+L'ancienne version utilisais des signatures qu'il fallait souvent mettre à jour mais maintenant, c'est entierement sans signature.
 
-### Download
+### Ou trouver le lien de téléchargement de *VALEX*
 https://valex.io
 
 ### Outils inclus
-- **pattern_generator.exe** - Génère des signatures de patterns pour bypass
-- **auth_patcher.exe** - Patch l'authentification des exécutables Valex
+- **pattern_generator.exe** - Genere des signatures si vous voulez sois mettre a jour l'ancien patcher sois si vous voulez essayer de faire le votre.
+- **auth_patcher.exe** - Permet de bypass l'auth
 
-### 📂 Fichiers inclus
+### Fichiers inclus au téléchargement du dépot
 - **old/** - Contient les anciennes versions des outils et patterns
-- **Valex_External_16_12_2025.exe.i64** - Base de données IDA Pro 9.1 avec ~90% des fonctions renommées (authentification, vérifications, etc.) pour comprendre la logique complète
+- **Valex_External_16_12_2025.exe.i64** - Base de données IDA Pro 9.1 avec ~90% des fonctions << importantes >> renommées (authentification, vérifications, etc.) pour comprendre la logique complète
 
 ### Compilation
 ```bash
@@ -69,28 +69,28 @@ Crée `<nom>.nizix.exe` avec:
 ## 🇺🇸 English
 
 ### Description
-Tools for analyzing and patching Valex External executables. Includes pattern generator and authentication patcher.
+Tools to analyze and patch Valex External executables. Includes pattern generator and authentication patcher.
 
-### ✨ 100% Signature-Free Version
-This version uses **100% signature-free detection**, meaning it's **almost always up-to-date** automatically, unless there's a major structural change in the program.
+### Version 100% Without Signature
+The old version used signatures that often needed to be updated but now it’s entirely without a signature.
 
-### Download
+### Where to find the download link for *VALEX*
 https://valex.io
 
-### Included Tools
-- **pattern_generator.exe** - Generates pattern signatures for bypassing
-- **auth_patcher.exe** - Patches authentication in Valex executables
+### Tools included
+- **pattern_generator.exe** - Generate signatures if you want to update the old patch or if you want to try to do yours.
+- **auth_patcher.exe** - Allows to bypass the auth
 
-### 📂 Included Files
-- **old/** - Contains old versions of tools and patterns
-- **Valex_External_16_12_2025.exe.i64** - IDA Pro 9.1 database with ~90% of functions renamed (authentication, checks, etc.) to fully understand the logic
+### Files included in the download of the deposit
+- **old/** - Contains older versions of tools and patterns
+- **Valex_External_16_12_2025.exe.i64** - IDA Pro 9.1 Database with ~90% of the < < major<> functions renamed (authentication, verifications, etc.) to understand the complete logic
 
-### Building
+### Compilation
 ```bash
 build.bat
 ```
 
-### Usage
+### Use
 
 #### Pattern Generator
 ```bash
@@ -102,8 +102,8 @@ Example:
 pattern_generator.exe Valex_External.exe
 ```
 
-Generates `patterns.hpp` with:
-- Unique signature patterns
+Generate `patterns.hpp` with:
+- Patterns of unique signatures
 - RVA addresses and offsets
 - Dynamic ASM comments
 - Detailed bypass methods
@@ -118,33 +118,19 @@ Example:
 auth_patcher.exe Valex_External.exe
 ```
 
-Creates `<name>.nizix.exe` with:
+Create `<name>.nizix.exe` with:
 - Authentication bypass
-- Replaced URLs
-- Disabled checks
+- URLs replaced
+- Checks disabled
 
 ### Features
-- Colored gradient console interface
-- Automatic pattern detection (no hardcoded signatures)
-- Smart wildcard generation
-- PE64 support
-- String obfuscation with skCrypt
+- Console interface with colored gradients
+- Automatic pattern detection (without hardcoded signatures)
+- Intelligent wildcard generation
+- Support PE64
+- Obfuscation of the strings with skCrypt
 
 ---
-
-## 📁 Output Structure
-```
-output/
-├── pattern_generator.exe
-├── auth_patcher.exe
-└── patterns.hpp (generated)
-```
-
-## 🛠️ Requirements
-- Windows 10/11
-- MinGW-w64 (for building)
-- Target executable file
-- IDA Pro 9.1 (for .i64 database)
 
 ## ⚠️ Disclaimer
 For educational and research purposes only. Use responsibly.
