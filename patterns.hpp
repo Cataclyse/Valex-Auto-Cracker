@@ -1,110 +1,110 @@
 #pragma once
 #include <cstdint>
 
-// Timestamp: 2025-12-16 21:16:19
+// Timestamp: 2026-02-21 17:24:09
 // EXE_NAME: Valex_External.exe
 // Valex Version: 38d71f95cf424504
 
 namespace patterns
 {
-    inline const char* LEA_AUTHENTICATION_SUCCESS = "48 8D 05 ? A8 24 00"; // lea rax, [0x140342098] ; "Authentication successful."
-    inline const char* LEA_AUTHENTICATION_FAILED = "48 8D 15 ? C7 0E 00"; // lea rdx, [0x1402E4110] ; "Authentication failed"
-    inline const char* LEA_ROBLOX_WINDOW = "48 8D 15 ? A9 24 00"; // lea rdx, [0x140341C78] ; "Roblox"
-    inline const char* LEA_STORAGE_LOADED = "48 8D 05 6F A9 24 00"; // lea rax, [0x140342048] ; "Storage loaded."
-    inline const char* LEA_CONFIG_INITIALIZED = "48 8D 05 1B A9 24 00"; // lea rax, [0x140342030] ; "Config initialized."
-    inline const char* LEA_SECURITY_INITIALIZED = "48 8D 05 AB A9 24 00"; // lea rax, [0x140341F78] ; "Security initialized."
-    inline const char* LEA_LINKS_OPENED = "48 8D 05 ? AA 24 00"; // lea rax, [0x140341F90] ; "Links opened successfully."
-    inline const char* LEA_VALEX_AUTH = "48 8D 0D ? 43 07 00"; // lea rcx, [0x140341BB0] ; "Valex::auth"
-    inline const char* LEA_VALEX_SHUTDOWN = "48 8D 15 ? AC 24 00"; // lea rdx, [0x140341CC0] ; "Valex::shutdown"
-    inline const char* LEA_VALEX_TP_HANDLER = "48 8D 0D 94 41 07 00"; // lea rcx, [0x140341CF0] ; "Valex::tp_handler"
-    inline const char* LEA_VALEX_CORE = "48 8D 0D ? AC 24 00"; // lea rcx, [0x140341D50] ; "Valex::core"
-    inline const char* LEA_VALEX_PLAYERS = "48 8D 05 ? A5 24 00"; // lea rax, [0x140342118] ; "Valex::players"
-    inline const char* LEA_VALEX_CRASH = "48 8D 0D ? 4C 24 00"; // lea rcx, [0x1403421D0] ; "Valex::crash"
-    inline const char* LEA_VALEX_CONFIGS = "48 8D 0D ? EC 2F 00"; // lea rcx, [0x14034EC88] ; "Valex::configs"
-    inline const char* LEA_VALEX_MANAGER = "48 8D 0D D0 ED 2F 00"; // lea rcx, [0x14034EE40] ; "Valex::manager"
-    inline const char* LEA_VALEX_SECURITY = "48 8D 0D E0 ED 2F 00"; // lea rcx, [0x14034EEB0] ; "Valex::security"
-    inline const char* LEA_EXTKEY_URL = "4C 8D 05 86 AA 24 00"; // lea r8, [0x140341EC0] ; "https://extkey.Valex.io/"
-    inline const char* LEA_VALEX_LOADER = "48 8D 0D ? C7 24 00"; // lea rcx, [0x140341C48] ; "Valex Loader"
-    inline const char* LEA_LICENSE = "48 8D 15 2E C6 24 00"; // lea rdx, [0x140341C40] ; "license"
-    inline const char* LEA_VERSION_MISMATCH = "48 8D 05 DE BF 18 00"; // lea rax, [0x14034EF28] ; "Valex Version Mismatch"
-    inline const char* LEA_DISCORD_URL = "4C 8D 05 45 AA 24 00"; // lea r8, [0x140341EA0] ; "https://discord.gg/Valex"
-    inline const char* LEA_1CHEATS_URL = "4C 8D 05 34 AB 24 00"; // lea r8, [0x140341FB0] ; "https://1cheats.com/store/product/41-Valex-external-key-bypass-lifetime-license/"
-    inline const char* LEA_VALEX_V5_TITLE = "4C 8D 05 ? 12 1D 00"; // lea r8, [0x140349C00] ; "VALEX V5 | "
-    inline const char* LEA_VALEX_V5_PUBLISH = "48 8D 35 ? ? 1D 00"; // lea rsi, [0x140349DA0] ; "Valex [V5] ROBLOX (LIVE) {PUBLISH}"
-    inline const char* LEA_VALEX_V5 = "4C 8D 05 ? 12 1D 00"; // lea r8, [0x140349C00] ; "VALEX V5"
+    inline const char* LEA_AUTHENTICATION_SUCCESS = "48 8D 05 52 98 24 00"; // lea rax, [0x14033B020] ; "Authentication successful."
+    inline const char* LEA_AUTHENTICATION_FAILED = "48 8D 15 ? C7 0E 00"; // lea rdx, [0x1402DD110] ; "Authentication failed"
+    inline const char* LEA_ROBLOX_WINDOW = "48 8D 15 70 99 24 00"; // lea rdx, [0x14033AC40] ; "Roblox"
+    inline const char* LEA_STORAGE_LOADED = "48 8D 05 14 99 24 00"; // lea rax, [0x14033AFB8] ; "Storage loaded."
+    inline const char* LEA_CONFIG_INITIALIZED = "48 8D 05 86 99 24 00"; // lea rax, [0x14033B080] ; "Config initialized."
+    inline const char* LEA_SECURITY_INITIALIZED = "48 8D 05 46 9A 24 00"; // lea rax, [0x14033B008] ; "Security initialized."
+    inline const char* LEA_LINKS_OPENED = "48 8D 05 35 9A 24 00"; // lea rax, [0x14033AF00] ; "Links opened successfully."
+    inline const char* LEA_VALEX_AUTH = "48 8D 0D ? 3A 07 00"; // lea rcx, [0x14033AC18] ; "Valex::auth"
+    inline const char* LEA_VALEX_SHUTDOWN = "48 8D 15 74 9C 24 00"; // lea rdx, [0x14033ACF8] ; "Valex::shutdown"
+    inline const char* LEA_VALEX_TP_HANDLER = "48 8D 0D ? 37 07 00"; // lea rcx, [0x14033AC98] ; "Valex::tp_handler"
+    inline const char* LEA_VALEX_CORE = "48 8D 0D A2 9C 24 00"; // lea rcx, [0x14033AE10] ; "Valex::core"
+    inline const char* LEA_VALEX_PLAYERS = "48 8D 05 CC 94 24 00"; // lea rax, [0x14033B098] ; "Valex::players"
+    inline const char* LEA_VALEX_CRASH = "48 8D 0D ? 44 24 00"; // lea rcx, [0x14033B180] ; "Valex::crash"
+    inline const char* LEA_VALEX_CONFIGS = "48 8D 0D ? 6E 2F 00"; // lea rcx, [0x140347C08] ; "Valex::configs"
+    inline const char* LEA_VALEX_MANAGER = "48 8D 0D E8 6F 2F 00"; // lea rcx, [0x140347E38] ; "Valex::manager"
+    inline const char* LEA_VALEX_SECURITY = "48 8D 0D E0 6F 2F 00"; // lea rcx, [0x140347E90] ; "Valex::security"
+    inline const char* LEA_EXTKEY_URL = "4C 8D 05 ? 9B 24 00"; // lea r8, [0x14033AF98] ; "https://extkey.Valex.io/"
+    inline const char* LEA_VALEX_LOADER = "48 8D 0D ? B6 24 00"; // lea rcx, [0x14033ABE8] ; "Valex Loader"
+    inline const char* LEA_LICENSE = "48 8D 15 ? B5 24 00"; // lea rdx, [0x14033AC88] ; "license"
+    inline const char* LEA_VERSION_MISMATCH = "48 8D 05 ? BC 18 00"; // lea rax, [0x140347F08] ; "Valex Version Mismatch"
+    inline const char* LEA_DISCORD_URL = "4C 8D 05 EE 9A 24 00"; // lea r8, [0x14033AF78] ; "https://discord.gg/Valex"
+    inline const char* LEA_1CHEATS_URL = "4C 8D 05 75 9A 24 00"; // lea r8, [0x14033AF20] ; "https://1cheats.com/store/product/41-Valex-external-key-bypass-lifetime-license/"
+    inline const char* LEA_VALEX_V5_TITLE = "4C 8D 05 ? 36 1D 00"; // lea r8, [0x140342C00] ; "VALEX V5 | "
+    inline const char* LEA_VALEX_V5_PUBLISH = "4C 8D 35 ? 31 1D 00"; // lea r14, [0x140342E38] ; "Valex [V5] ROBLOX (LIVE) {PUBLISH}"
+    inline const char* LEA_VALEX_V5 = "4C 8D 05 ? 36 1D 00"; // lea r8, [0x140342C00] ; "VALEX V5"
     inline const char* LEA_VALEX_LOGGER_RTTI = "2E 3F 41 56 3F 24 5F 52 65 66 5F 63 6F 75 6E 74 5F 6F 62 6A 32 40 56 6C 6F 67 67 65 72 5F 74 40 56 61 6C 65 78 40 40 40 73 74 64 40 40"; // rtti ; ".?AV?$_Ref_count_obj2@Vlogger_t@Valex@@@std@@"
-    inline const char* CALL_AUTH_CHECK = "E8 16 DD ? ? ? ? ? ? ? ? ?"; // call sub_5369713760
-    inline const char* JNZ_AUTH_BYPASS = "0F 85 87 ? ? ? 48 8D 05"; // jnz loc_1400F77D9
-    inline const char* CALL_KEYAUTH_INIT = "E8 2A 6A ? ?"; // call sub_14029BEE0
-    inline const char* JNZ_KEYAUTH_INIT = "75 07 32 C0 E9 9C"; // jnz loc_1400F54C6
+    inline const char* CALL_AUTH_CHECK = "E8 F5 69 ? ? ? ? ? ? ? ? ?"; // call sub_5369725296
+    inline const char* JNZ_AUTH_BYPASS = "0F 85 65 0D 00 00"; // jnz loc_1400F24E8
+    inline const char* CALL_KEYAUTH_INIT = "E8 3B 5C ? ?"; // call sub_1402951C0
+    inline const char* JNZ_KEYAUTH_INIT = "75 07 32 C0 E9 38"; // jnz loc_1400EF595
 }
 
 namespace rva
 {
-    inline constexpr uint64_t LEA_AUTHENTICATION_SUCCESS = 0x1400F77D9;
-    inline constexpr uint64_t LEA_AUTHENTICATION_FAILED = 0x1401F7993;
-    inline constexpr uint64_t LEA_ROBLOX_WINDOW = 0x1400F728A;
-    inline constexpr uint64_t LEA_STORAGE_LOADED = 0x1400F76D2;
-    inline constexpr uint64_t LEA_CONFIG_INITIALIZED = 0x1400F770E;
-    inline constexpr uint64_t LEA_SECURITY_INITIALIZED = 0x1400F75C6;
-    inline constexpr uint64_t LEA_LINKS_OPENED = 0x1400F749A;
-    inline constexpr uint64_t LEA_VALEX_AUTH = 0x1402CD802;
-    inline constexpr uint64_t LEA_VALEX_SHUTDOWN = 0x1400F702D;
-    inline constexpr uint64_t LEA_VALEX_TP_HANDLER = 0x1402CDB55;
-    inline constexpr uint64_t LEA_VALEX_CORE = 0x1400F7121;
-    inline constexpr uint64_t LEA_VALEX_PLAYERS = 0x1400F7BAC;
-    inline constexpr uint64_t LEA_VALEX_CRASH = 0x1400FD513;
-    inline constexpr uint64_t LEA_VALEX_CONFIGS = 0x14004FF89;
-    inline constexpr uint64_t LEA_VALEX_MANAGER = 0x140050069;
-    inline constexpr uint64_t LEA_VALEX_SECURITY = 0x1400500C9;
-    inline constexpr uint64_t LEA_EXTKEY_URL = 0x1400F7433;
-    inline constexpr uint64_t LEA_VALEX_LOADER = 0x1400F549D;
-    inline constexpr uint64_t LEA_LICENSE = 0x1400F560B;
-    inline constexpr uint64_t LEA_VERSION_MISMATCH = 0x1401C2F43;
-    inline constexpr uint64_t LEA_DISCORD_URL = 0x1400F7454;
-    inline constexpr uint64_t LEA_1CHEATS_URL = 0x1400F7475;
-    inline constexpr uint64_t LEA_VALEX_V5_TITLE = 0x1401789F1;
-    inline constexpr uint64_t LEA_VALEX_V5_PUBLISH = 0x140179812;
-    inline constexpr uint64_t LEA_VALEX_V5 = 0x1401789F1;
-    inline constexpr uint64_t LEA_VALEX_LOGGER_RTTI = 0x140429FF0;
-    inline constexpr uint64_t CALL_AUTH_CHECK = 0x1400F7745;
-    inline constexpr uint64_t JNZ_AUTH_BYPASS = 0x1400F774C;
-    inline constexpr uint64_t CALL_KEYAUTH_INIT = 0x1400F54B1;
-    inline constexpr uint64_t JNZ_KEYAUTH_INIT = 0x1400F54BD;
+    inline constexpr uint64_t LEA_AUTHENTICATION_SUCCESS = 0x1400F17C7;
+    inline constexpr uint64_t LEA_AUTHENTICATION_FAILED = 0x1401F0923;
+    inline constexpr uint64_t LEA_ROBLOX_WINDOW = 0x1400F12C9;
+    inline constexpr uint64_t LEA_STORAGE_LOADED = 0x1400F169D;
+    inline constexpr uint64_t LEA_CONFIG_INITIALIZED = 0x1400F16F3;
+    inline constexpr uint64_t LEA_SECURITY_INITIALIZED = 0x1400F15BB;
+    inline constexpr uint64_t LEA_LINKS_OPENED = 0x1400F14C4;
+    inline constexpr uint64_t LEA_VALEX_AUTH = 0x1402C71F2;
+    inline constexpr uint64_t LEA_VALEX_SHUTDOWN = 0x1400F107D;
+    inline constexpr uint64_t LEA_VALEX_TP_HANDLER = 0x1402C74B5;
+    inline constexpr uint64_t LEA_VALEX_CORE = 0x1400F1167;
+    inline constexpr uint64_t LEA_VALEX_PLAYERS = 0x1400F1BC5;
+    inline constexpr uint64_t LEA_VALEX_CRASH = 0x1400F6D23;
+    inline constexpr uint64_t LEA_VALEX_CONFIGS = 0x140050D69;
+    inline constexpr uint64_t LEA_VALEX_MANAGER = 0x140050E49;
+    inline constexpr uint64_t LEA_VALEX_SECURITY = 0x140050EA9;
+    inline constexpr uint64_t LEA_EXTKEY_URL = 0x1400F1462;
+    inline constexpr uint64_t LEA_VALEX_LOADER = 0x1400EF56C;
+    inline constexpr uint64_t LEA_LICENSE = 0x1400EF6B6;
+    inline constexpr uint64_t LEA_VERSION_MISMATCH = 0x1401BC24D;
+    inline constexpr uint64_t LEA_DISCORD_URL = 0x1400F1483;
+    inline constexpr uint64_t LEA_1CHEATS_URL = 0x1400F14A4;
+    inline constexpr uint64_t LEA_VALEX_V5_TITLE = 0x14016F590;
+    inline constexpr uint64_t LEA_VALEX_V5_PUBLISH = 0x14016FCBB;
+    inline constexpr uint64_t LEA_VALEX_V5 = 0x14016F590;
+    inline constexpr uint64_t LEA_VALEX_LOGGER_RTTI = 0x14041EFF0;
+    inline constexpr uint64_t CALL_AUTH_CHECK = 0x1400F1776;
+    inline constexpr uint64_t JNZ_AUTH_BYPASS = 0x1400F177D;
+    inline constexpr uint64_t CALL_KEYAUTH_INIT = 0x1400EF580;
+    inline constexpr uint64_t JNZ_KEYAUTH_INIT = 0x1400EF58C;
 }
 
 namespace offsets
 {
-    inline constexpr uint32_t LEA_AUTHENTICATION_SUCCESS = 0xF77D9;
-    inline constexpr uint32_t LEA_AUTHENTICATION_FAILED = 0x1F7993;
-    inline constexpr uint32_t LEA_ROBLOX_WINDOW = 0xF728A;
-    inline constexpr uint32_t LEA_STORAGE_LOADED = 0xF76D2;
-    inline constexpr uint32_t LEA_CONFIG_INITIALIZED = 0xF770E;
-    inline constexpr uint32_t LEA_SECURITY_INITIALIZED = 0xF75C6;
-    inline constexpr uint32_t LEA_LINKS_OPENED = 0xF749A;
-    inline constexpr uint32_t LEA_VALEX_AUTH = 0x2CD802;
-    inline constexpr uint32_t LEA_VALEX_SHUTDOWN = 0xF702D;
-    inline constexpr uint32_t LEA_VALEX_TP_HANDLER = 0x2CDB55;
-    inline constexpr uint32_t LEA_VALEX_CORE = 0xF7121;
-    inline constexpr uint32_t LEA_VALEX_PLAYERS = 0xF7BAC;
-    inline constexpr uint32_t LEA_VALEX_CRASH = 0xFD513;
-    inline constexpr uint32_t LEA_VALEX_CONFIGS = 0x4FF89;
-    inline constexpr uint32_t LEA_VALEX_MANAGER = 0x50069;
-    inline constexpr uint32_t LEA_VALEX_SECURITY = 0x500C9;
-    inline constexpr uint32_t LEA_EXTKEY_URL = 0xF7433;
-    inline constexpr uint32_t LEA_VALEX_LOADER = 0xF549D;
-    inline constexpr uint32_t LEA_LICENSE = 0xF560B;
-    inline constexpr uint32_t LEA_VERSION_MISMATCH = 0x1C2F43;
-    inline constexpr uint32_t LEA_DISCORD_URL = 0xF7454;
-    inline constexpr uint32_t LEA_1CHEATS_URL = 0xF7475;
-    inline constexpr uint32_t LEA_VALEX_V5_TITLE = 0x1789F1;
-    inline constexpr uint32_t LEA_VALEX_V5_PUBLISH = 0x179812;
-    inline constexpr uint32_t LEA_VALEX_V5 = 0x1789F1;
-    inline constexpr uint32_t LEA_VALEX_LOGGER_RTTI = 0x429FF0;
-    inline constexpr uint32_t CALL_AUTH_CHECK = 0xF7745;
-    inline constexpr uint32_t JNZ_AUTH_BYPASS = 0xF774C;
-    inline constexpr uint32_t CALL_KEYAUTH_INIT = 0xF54B1;
-    inline constexpr uint32_t JNZ_KEYAUTH_INIT = 0xF54BD;
+    inline constexpr uint32_t LEA_AUTHENTICATION_SUCCESS = 0xF17C7;
+    inline constexpr uint32_t LEA_AUTHENTICATION_FAILED = 0x1F0923;
+    inline constexpr uint32_t LEA_ROBLOX_WINDOW = 0xF12C9;
+    inline constexpr uint32_t LEA_STORAGE_LOADED = 0xF169D;
+    inline constexpr uint32_t LEA_CONFIG_INITIALIZED = 0xF16F3;
+    inline constexpr uint32_t LEA_SECURITY_INITIALIZED = 0xF15BB;
+    inline constexpr uint32_t LEA_LINKS_OPENED = 0xF14C4;
+    inline constexpr uint32_t LEA_VALEX_AUTH = 0x2C71F2;
+    inline constexpr uint32_t LEA_VALEX_SHUTDOWN = 0xF107D;
+    inline constexpr uint32_t LEA_VALEX_TP_HANDLER = 0x2C74B5;
+    inline constexpr uint32_t LEA_VALEX_CORE = 0xF1167;
+    inline constexpr uint32_t LEA_VALEX_PLAYERS = 0xF1BC5;
+    inline constexpr uint32_t LEA_VALEX_CRASH = 0xF6D23;
+    inline constexpr uint32_t LEA_VALEX_CONFIGS = 0x50D69;
+    inline constexpr uint32_t LEA_VALEX_MANAGER = 0x50E49;
+    inline constexpr uint32_t LEA_VALEX_SECURITY = 0x50EA9;
+    inline constexpr uint32_t LEA_EXTKEY_URL = 0xF1462;
+    inline constexpr uint32_t LEA_VALEX_LOADER = 0xEF56C;
+    inline constexpr uint32_t LEA_LICENSE = 0xEF6B6;
+    inline constexpr uint32_t LEA_VERSION_MISMATCH = 0x1BC24D;
+    inline constexpr uint32_t LEA_DISCORD_URL = 0xF1483;
+    inline constexpr uint32_t LEA_1CHEATS_URL = 0xF14A4;
+    inline constexpr uint32_t LEA_VALEX_V5_TITLE = 0x16F590;
+    inline constexpr uint32_t LEA_VALEX_V5_PUBLISH = 0x16FCBB;
+    inline constexpr uint32_t LEA_VALEX_V5 = 0x16F590;
+    inline constexpr uint32_t LEA_VALEX_LOGGER_RTTI = 0x41EFF0;
+    inline constexpr uint32_t CALL_AUTH_CHECK = 0xF1776;
+    inline constexpr uint32_t JNZ_AUTH_BYPASS = 0xF177D;
+    inline constexpr uint32_t CALL_KEYAUTH_INIT = 0xEF580;
+    inline constexpr uint32_t JNZ_KEYAUTH_INIT = 0xEF58C;
 }
 
 // DEFINES

@@ -660,7 +660,7 @@ static void print_gradient_banner(void)
         }
         printf(skCrypt("\x1b[0m\n"));
     }
-    const char* w1 = skCrypt("website: https://nizzix.xyz");
+    const char* w1 = skCrypt("website: https://morose.nizzix.xyz");
     const char* w2 = skCrypt("discord: 0x61d");
     const char* w3 = skCrypt("[ free for life ]");
     int wlen1 = (int)strlen(w1);
@@ -806,7 +806,7 @@ int main(int argc, char** argv)
 
 
     system(skCrypt("cls"));
-    title(skCrypt("Valex External Patcher - by https://nizzix.xyz - Free for life"));
+    title(skCrypt("Valex External Patcher - by https://morose.nizzix.xyz - Free for life"));
     set_ansi_console();
     set_thin_cursor();
     enable_blur_behind(GetConsoleWindow());
@@ -846,11 +846,11 @@ int main(int argc, char** argv)
         printf(skCrypt("\n"));
     }
 
-    size_t r1 = replace_and_log(data, size, skCrypt("extkey"), skCrypt("https://extkey.Valex.io/"), skCrypt("https://nizzix.xyz"));
-    size_t r2 = replace_and_log(data, size, skCrypt("discord"), skCrypt("https://discord.gg/Valex"), skCrypt(""));
+    size_t r1 = replace_and_log(data, size, skCrypt("extkey"), skCrypt("https://extkey.Valex.io/"), skCrypt("https://morose.nizzix.xyz"));
+    size_t r2 = replace_and_log(data, size, skCrypt("discord"), skCrypt("https://discord.gg/Valex"), skCrypt("https://nizzix.xyz"));
     size_t r3 = replace_and_log(data, size, skCrypt("product"), skCrypt("https://1cheats.com/store/product/41-Valex-external-key-bypass-lifetime-license/"), skCrypt(""));
     size_t r4 = replace_and_log(data, size, skCrypt("brand"), skCrypt("VALEX V5"), skCrypt("nizzix"));
-    size_t r5 = replace_and_log(data, size, skCrypt("brand"), skCrypt("Valex [V5] ROBLOX (LIVE) {PUBLISH}"), skCrypt("https://nizzix.xyz"));
+    size_t r5 = replace_and_log(data, size, skCrypt("brand"), skCrypt("Valex [V5] ROBLOX (LIVE) {PUBLISH}"), skCrypt("https://morose.nizzix.xyz"));
     printf(skCrypt("\n"));
 
     int64_t str_off = find_pattern(data, size, skCrypt("Authentication successful."), 26);
@@ -874,70 +874,69 @@ int main(int argc, char** argv)
         free(data);
         return 1;
     }
-    uint32_t lea_rva = offset_to_rva(data, size, lea_off);
-    size_t jnz_off = 0;
-    size_t start_scan = lea_off > 512 ? lea_off - 512 : 0;
-    for (size_t p = start_scan; p + 2 <= lea_off; p++)
+    int64_t loader_str_off = find_pattern(data, size, skCrypt("Valex Loader"), 12);
+    if (loader_str_off == -1)
     {
-        if (data[p] == 0x0F && data[p + 1] == 0x85)
-        {
-            int32_t disp = *(int32_t*)(data + p + 2);
-            uint32_t end_rva = offset_to_rva(data, size, p) + 6;
-            if (end_rva + disp == lea_rva)
-            {
-                jnz_off = p;
-                break;
-            }
-        }
-        else if (data[p] == 0x75)
-        {
-            int8_t disp8 = (int8_t)data[p + 1];
-            uint32_t end_rva = offset_to_rva(data, size, p) + 2;
-            if ((int64_t)end_rva + disp8 == (int64_t)lea_rva)
-            {
-                jnz_off = p;
-                break;
-            }
-        }
-    }
-    if (!jnz_off)
-    {
-        printf(skCrypt("jnz not found\n"));
+        printf(skCrypt("loader string not found\n"));
         free(data);
         return 1;
     }
-    size_t test_off = 0;
-    size_t bstart = jnz_off > 16 ? jnz_off - 16 : start_scan;
-    for (size_t p = bstart; p + 2 <= jnz_off; p++)
+    uint32_t loader_str_rva = offset_to_rva(data, size, (size_t)loader_str_off);
+    size_t loader_lea_off = find_lea_to_rva(data, size, loader_str_rva);
+    if (!loader_lea_off)
     {
-        if (data[p] == 0x84 && data[p + 1] == 0xC0)
+        printf(skCrypt("loader lea not found\n"));
+        free(data);
+        return 1;
+    }
+    size_t call_off = 0;
+    size_t jnz_off = 0;
+    for (size_t scan = loader_lea_off; scan < loader_lea_off + 32; scan++)
+    {
+        if (data[scan] == 0xFF && (data[scan + 1] & 0x38) == 0x10)
         {
-            test_off = p;
+            for (size_t scan2 = scan + 6; scan2 < scan + 32; scan2++)
+            {
+                if ((data[scan2] == 0x48 || data[scan2] == 0x4C) && data[scan2 + 1] == 0x8D)
+                {
+                    for (size_t scan3 = scan2 + 7; scan3 < scan2 + 16; scan3++)
+                    {
+                        if (data[scan3] == 0xE8)
+                        {
+                            call_off = scan3;
+                            for (size_t scan4 = scan3 + 5; scan4 < scan3 + 16; scan4++)
+                            {
+                                if (data[scan4] == 0x75 || (data[scan4] == 0x0F && data[scan4 + 1] == 0x85))
+                                {
+                                    jnz_off = scan4;
+                                    break;
+                                }
+                            }
+                            break;
+                        }
+                    }
+                    break;
+                }
+            }
             break;
         }
     }
-    if (!test_off)
-    {
-        printf(skCrypt("test not found\n"));
-        free(data);
-        return 1;
-    }
-    size_t call_off = test_off - 5;
-    if (call_off >= size || data[call_off] != 0xE8)
+    if (!call_off || !jnz_off)
     {
         printf(skCrypt("call not found\n"));
         free(data);
         return 1;
     }
     uint32_t call_rva = offset_to_rva(data, size, call_off);
-    int32_t new_disp = (int32_t)((int64_t)lea_rva - (int64_t)(call_rva + 5));
+    uint32_t target_rva = offset_to_rva(data, size, lea_off);
+    int32_t new_disp = (int32_t)((int64_t)target_rva - (int64_t)(call_rva + 5));
     data[call_off] = 0xE9;
     *(int32_t*)(data + call_off + 1) = new_disp;
     {
         char pline[256];
         char addr1[16], addr2[16];
         snprintf(addr1, sizeof(addr1), "sub_%X", call_rva);
-        snprintf(addr2, sizeof(addr2), "loc_%X", lea_rva);
+        snprintf(addr2, sizeof(addr2), "loc_%X", target_rva);
         snprintf(pline, sizeof(pline), skCrypt("call %s replaced -> jmp %s"), addr1, addr2);
         
         const int start_r = 200, start_g = 80, start_b = 235;
