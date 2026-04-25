@@ -846,11 +846,11 @@ int main(int argc, char** argv)
         printf(skCrypt("\n"));
     }
 
-    size_t r1 = replace_and_log(data, size, skCrypt("extkey"), skCrypt("https://extkey.Valex.io/"), skCrypt("https://morose.nizzix.xyz"));
+    size_t r1 = replace_and_log(data, size, skCrypt("extkey"), skCrypt("https://extkey.Valex.io/"), skCrypt("http://morose.nizzix.xyz"));
     size_t r2 = replace_and_log(data, size, skCrypt("discord"), skCrypt("https://discord.gg/Valex"), skCrypt("https://nizzix.xyz"));
     size_t r3 = replace_and_log(data, size, skCrypt("product"), skCrypt("https://1cheats.com/store/product/41-Valex-external-key-bypass-lifetime-license/"), skCrypt(""));
     size_t r4 = replace_and_log(data, size, skCrypt("brand"), skCrypt("VALEX V5"), skCrypt("nizzix"));
-    size_t r5 = replace_and_log(data, size, skCrypt("brand"), skCrypt("Valex [V5] ROBLOX (LIVE) {PUBLISH}"), skCrypt("https://morose.nizzix.xyz"));
+    size_t r5 = replace_and_log(data, size, skCrypt("brand"), skCrypt("Valex [V5] ROBLOX (LIVE) {PUBLISH}"), skCrypt("http://morose.nizzix.xyz"));
     printf(skCrypt("\n"));
 
     int64_t str_off = find_pattern(data, size, skCrypt("Authentication successful."), 26);
